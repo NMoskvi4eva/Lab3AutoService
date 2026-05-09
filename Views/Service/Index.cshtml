@@ -1,0 +1,54 @@
+@model IEnumerable<Lab3AutoService.Models.Car>
+
+@{
+    ViewData["Title"] = "Автосервіс - Список авто";
+}
+
+<div class="container">
+    <h2 class="my-4">Керування автосервісом (Варіант 5)</h2>
+
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Пошук за маркою авто..." value="@ViewData["CurrentFilter"]" />
+            <button type="submit" class="btn btn-primary">Шукати</button>
+        </div>
+    </form>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Марка та модель</th>
+                <th>Держ. номер</th>
+                <th>Надані послуги (Зв'язки Include)</th>
+                <th>Загальна вартість</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var car in Model)
+            {
+                <tr>
+                    <td>@car.Brand</td>
+                    <td>@car.LicensePlate</td>
+                    <td>
+                        @if (car.WorkOrders != null && car.WorkOrders.Any())
+                        {
+                            <ul class="list-unstyled">
+                                @foreach (var order in car.WorkOrders)
+                                {
+                                    <li>• @order.ServiceName (@order.Price грн)</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Послуги відсутні</span>
+                        }
+                    </td>
+                    <td>
+                        <strong>@car.WorkOrders?.Sum(w => w.Price) грн</strong>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
